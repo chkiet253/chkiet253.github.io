@@ -533,3 +533,22 @@
       }
     }
     main > section:first-child:not(#home) { border-top: 0; padding-top: 60px; }
+
+/* Contact details live in the shared footer on every page. */
+.site-footer { background: var(--bg2); scroll-margin-top: 88px; }
+.footer-content, .footer-bottom {
+  width: calc(100% - var(--page-gutter) * 2);
+  max-width: var(--page-width);
+  margin-inline: auto;
+}
+.footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px 60px; padding-block: 44px 32px; }
+.footer-name { color: var(--text); font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; }
+.footer-about p { margin-top: 10px; line-height: 1.8; }
+.footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.footer-contact h2 { color: var(--text); font-size: .82rem; font-weight: 600; margin-bottom: 3px; }
+.footer-contact a { overflow-wrap: anywhere; }
+.footer-socials { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 5px; }
+.footer-bottom { border-top: 1px solid var(--border); padding-block: 18px; }
+@media (max-width: 600px) {
+  .footer-content { flex-direction: column; gap: 24px; padding-block: 32px 26px; }
+}
