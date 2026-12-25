@@ -15,7 +15,7 @@
       const savedTheme = localStorage.getItem('portfolio-theme');
       if (savedTheme === 'light' || savedTheme === 'dark') themePreference = savedTheme;
     } catch {}
-    document.documentElement.dataset.theme = themePreference || (systemTheme.matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = themePreference || 'light';
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
@@ -490,6 +490,42 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+    /* Warm botanical palette for the portfolio. */
+    :root {
+      --bg: #f8f6ee; --bg2: #fffef9; --bg3: #eeefe3; --border: #dcded0;
+      --text: #303b29; --muted: #59634f; --blue: #53683d; --blue-dim: #53683d;
+      --blue-glow: rgba(83,104,61,.09); --green: #526f45; --nav-bg: rgba(248,246,238,.94);
+      --selection-bg: #f0d2dd; --button-hover: #3f5430; --tag-border: #ced8c4;
+      --emphasis-border: #c4cdb4; --hover-border: #9aab88;
+      --lift-shadow: 0 12px 32px rgba(72,85,57,.10); --menu-shadow: 0 18px 32px rgba(48,59,41,.12);
+      --page-width: 1000px;
+    }
+    :root[data-theme="dark"] {
+      --bg: #20271e; --bg2: #293127; --bg3: #343d30; --border: #465141;
+      --text: #edf0e4; --muted: #c1cbb8; --blue: #c2d5a7; --blue-dim: #53683d;
+      --blue-glow: rgba(194,213,167,.10); --green: #c2d5a7; --nav-bg: rgba(32,39,30,.95);
+      --selection-bg: #815565; --tag-border: #596a50; --emphasis-border: #718663;
+      --hover-border: #8ba37d; --lift-shadow: 0 12px 32px rgba(0,0,0,.22);
+      --menu-shadow: 0 18px 32px rgba(0,0,0,.32);
+    }
+    body { background-image: radial-gradient(ellipse at 85% 4%, rgba(224,165,183,.16), transparent 27rem), radial-gradient(ellipse at 4% 23%, rgba(179,194,152,.13), transparent 30rem); }
+    #home { overflow: hidden; padding-block: 90px 78px; }
+    #home::after { content: ''; position: absolute; right: -12px; top: 0; width: clamp(180px,25vw,320px); height: 290px; background: url('assets/bougainvillea.svg') right top / contain no-repeat; opacity: .75; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; }
+    .hero-eyebrow, .section-title .num { color: #9a516b; }
+    :root[data-theme="dark"] .hero-eyebrow, :root[data-theme="dark"] .section-title .num { color: #ecb4c6; }
+    .hero-avatar-wrap { border-left: 0; padding: 28px; border-radius: 120px 120px 20px 20px; background: var(--bg2); box-shadow: var(--lift-shadow); }
+    .hero-avatar { width: 150px; height: 150px; border-radius: 50% 50% 45% 45%; }
+    .section-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; font-weight: 400; }
+    .proj-card, .skill-group, .activity-card, .edu-card, .cert-item, .contact-item { border-radius: 16px; }
+    .proj-card { border-top: 3px solid #d9a4b5; }
+    .btn-filled { color: #fff; }
+    @media (max-width: 600px) {
+      #home { padding-block: 54px 42px; }
+      #home::after { width: 160px; height: 160px; opacity: .35; }
+      .hero-avatar-wrap { padding: 20px; }
+    }
   </style>
 </head>
 
@@ -899,7 +935,7 @@
       try { localStorage.setItem('portfolio-theme', themePreference); } catch {}
     });
     systemTheme.addEventListener('change', event => {
-      if (!themePreference) applyTheme(event.matches ? 'dark' : 'light');
+      if (!themePreference) applyTheme('light');
     });
 
     const menu = document.getElementById('navMenu');
