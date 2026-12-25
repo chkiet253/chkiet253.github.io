@@ -125,14 +125,13 @@
       </div>
       <div class="work-project">Multi-Agent Healthcare System &amp; RAG Pipeline</div>
       <ul class="work-points">
-        <li>Engineered a robust multi-agent healthcare system utilizing the <strong>Google A2A protocol</strong>, seamlessly orchestrating four specialized agents (Host, Diagnose, Advisory, Booking) via <strong>SSE streaming</strong> for real-time asynchronous communication.</li>
-        <li>Programmed a central Host Agent utilizing <strong>Llama-3.3-70B</strong> as a semantic router, parsing unstructured patient inputs into strictly typed JSON schemas to route multi-intent clinical queries with <strong>81.8% intent-parsing accuracy</strong>.</li>
-        <li>Designed an end-to-end <strong>RAG pipeline</strong> (Diagnose Agent) for Vietnamese medical texts; evaluated on 125 complex pathology scenarios using an <strong>LLM-as-a-Judge</strong> framework, reaching <strong>94.7% Retrieval Recall</strong> and <strong>78.3% Diagnostic Accuracy</strong>.</li>
-        <li>Developed a dedicated Booking Agent to securely automate clinical scheduling workflows and appointment tracking, while engineering an Advisory Agent utilizing the <strong>Gemini LLM</strong> to dynamically generate personalized health service recommendations.</li>
-        <li>Load-tested asynchronous inter-agent communication and implemented turn-based state management, drastically reducing bottlenecks to maintain a highly stable <strong>P95 latency of 5.0s</strong> under real-time usage conditions.</li>
+        <li>Built a multi-agent healthcare assistant using the <strong>Google A2A protocol</strong> to coordinate four agents (Host, Diagnose, Advisory, and Booking), with <strong>SSE streaming</strong> for real-time task updates.</li>
+        <li>Implemented a <strong>LangGraph Host Agent</strong> with <strong>Qwen3.8-27B</strong> to route multi-intent requests through structured tool calls, achieving a <strong>96.88% adjusted routing pass rate</strong> across 32 scenarios.</li>
+        <li>Developed a Vietnamese medical <strong>RAG pipeline</strong> with <strong>Qwen3-4B-Instruct</strong> for preliminary assessment and Q&amp;A. Evaluated 50 cases using <strong>LLM-as-a-Judge</strong> and manual review, achieving <strong>95.9% post-rerank evidence recall</strong> and an <strong>88.0% adjusted answer pass rate</strong>.</li>
+        <li>Implemented multi-turn conversation memory using <strong>LangGraph checkpoints backed by PostgreSQL</strong>, preserving session context and storing patient profile data for follow-up requests.</li>
       </ul>
       <div class="work-tags">
-        <span class="work-tag">Google A2A</span><span class="work-tag">Llama-3.3-70B</span><span class="work-tag">RAG</span><span class="work-tag">LLM-as-a-Judge</span><span class="work-tag">Gemini LLM</span><span class="work-tag">SSE Streaming</span><span class="work-tag">Multi-Agent</span><span class="work-tag">Python</span>
+        <span class="work-tag">Google A2A</span><span class="work-tag">LangGraph</span><span class="work-tag">Qwen3.8-27B</span><span class="work-tag">Qwen3-4B-Instruct</span><span class="work-tag">RAG</span><span class="work-tag">LLM-as-a-Judge</span><span class="work-tag">PostgreSQL</span><span class="work-tag">SSE Streaming</span>
       </div>
     </div>
   </section>
