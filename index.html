@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Chau Gia Kiet — Data & AI Engineer focused on Agentic AI, RAG pipelines, and end-to-end LLM applications, with experience in Computer Vision." />
+    content="Chau Gia Kiet — Data & AI Engineer specializing in Computer Vision, Agentic AI, RAG pipelines, and end-to-end LLM applications." />
   <title>Chau Gia Kiet — Portfolio</title>
   <script>
     // Apply the saved theme before the page paints to avoid a light/dark flash.
@@ -515,7 +515,7 @@
     .hero-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; }
     .hero-eyebrow, .section-title .num { color: #9a516b; }
     :root[data-theme="dark"] .hero-eyebrow, :root[data-theme="dark"] .section-title .num { color: #ecb4c6; }
-    .hero-avatar-wrap { border-left: 0; padding: 28px; border-radius: 120px 120px 20px 20px; background: var(--bg2); box-shadow: var(--lift-shadow); }
+    .hero-avatar-wrap { align-items: center; text-align: center; border-left: 0; padding: 28px; border-radius: 120px 120px 20px 20px; background: var(--bg2); box-shadow: var(--lift-shadow); }
     .hero-avatar { width: 150px; height: 150px; border-radius: 50% 50% 45% 45%; }
     .section-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; font-weight: 400; }
     .proj-card, .skill-group, .activity-card, .edu-card, .cert-item, .contact-item { border-radius: 16px; }
@@ -524,7 +524,37 @@
     @media (max-width: 600px) {
       #home { padding-block: 54px 42px; }
       #home::after { width: 160px; height: 160px; opacity: .35; }
-      .hero-avatar-wrap { padding: 20px; }
+      .hero-avatar-wrap { padding: 16px; text-align: left; border-radius: 16px; }
+      .hero-avatar { width: 72px; height: 72px; border-radius: 14px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #home::after { transform-origin: 95% 0; animation: flower-sway 8s ease-in-out infinite; }
+      @keyframes flower-sway {
+        0%, 100% { transform: rotate(0); }
+        50% { transform: rotate(3deg); }
+      }
+      .motion-ready .projects-grid.reveal > .proj-card,
+      .motion-ready .skill-groups.reveal > .skill-group {
+        opacity: 0; transform: translateY(12px);
+        transition: opacity .5s ease, transform .5s ease, border-color .2s, box-shadow .2s, translate .2s;
+      }
+      .motion-ready .projects-grid.reveal.is-visible > .proj-card,
+      .motion-ready .skill-groups.reveal.is-visible > .skill-group { opacity: 1; transform: none; }
+      .motion-ready .projects-grid.reveal > :nth-child(2),
+      .motion-ready .skill-groups.reveal > :nth-child(2) { transition-delay: 100ms; }
+      .motion-ready .skill-groups.reveal > :nth-child(3) { transition-delay: 200ms; }
+      .motion-ready .skill-groups.reveal > :nth-child(4) { transition-delay: 300ms; }
+      .nav-menu a, .text-link, .proj-link, footer a {
+        background-image: linear-gradient(currentColor, currentColor);
+        background-repeat: no-repeat; background-position: left bottom;
+        background-size: 0 1px; transition: background-size .25s ease, color .2s;
+      }
+      .nav-menu a:hover, .nav-menu a:focus-visible, .text-link:hover, .text-link:focus-visible,
+      .proj-link:hover, .proj-link:focus-visible, footer a:hover, footer a:focus-visible {
+        background-image: linear-gradient(currentColor, currentColor);
+        background-size: 100% 1px; text-decoration: none;
+      }
     }
   </style>
 </head>
@@ -541,7 +571,6 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skillset">Skills</a></li>
       <li><a href="#resume">Resume</a></li>
-      <li><a href="#activities">Activities</a></li>
       <li><a href="#contact">Let's talk ↗</a></li>
     </ul>
     <div class="nav-actions">
@@ -578,9 +607,8 @@
         <h1 class="hero-name">Chau <span>Gia Kiet</span></h1>
         <p class="hero-role">Data &amp; AI Engineer</p>
         <p class="hero-bio">
-          Data &amp; AI Engineer focused on <strong>Agentic AI</strong>, <strong>RAG pipelines</strong>, and
-          end-to-end LLM applications, with experience in Computer Vision.
-          I turn complex AI capabilities into measurable, working systems — not just experiments.
+          Data &amp; AI Engineer specializing in <strong>Computer Vision</strong>, <strong>Agentic AI</strong>,
+          <strong>RAG pipelines</strong>, and end-to-end LLM applications.
         </p>
         <div class="hero-links">
           <a class="btn btn-filled" href="#projects">Explore projects ↓</a>
@@ -605,19 +633,18 @@
           <div class="work-company">HQSOFT</div>
           <div class="work-role-line">
             <span class="work-role">AI Engineer Intern</span>
-            <span class="work-date">05/2026 – 08/2026</span>
+            <span class="work-date">04/2026 – 08/2026</span>
           </div>
         </div>
       </div>
-      <div class="work-project">RAG, Computer Vision &amp; Data Pipelines</div>
+      <div class="work-project">Business Analytics, Computer Vision &amp; Route Planning</div>
       <ul class="work-points">
-        <li>Developed a <strong>RAG module</strong> for document Q&amp;A using structure-aware chunking, hybrid semantic/BM25 retrieval with Reciprocal Rank Fusion, and citation-grounded generation with validation and feedback-driven retries.</li>
-        <li>Built a <strong>YOLO11 auto-labeling and versioned training pipeline</strong> to generate bounding-box suggestions, incorporate corrected annotations, and retrain on accumulated labeled data through CLI and API interfaces.</li>
-        <li>Implemented an <strong>ETL pipeline</strong> for Kenvue-to-Xspire data integration, handling missing data and referential integrity; developed a sales route optimization prototype using Valhalla, nearest-neighbor, and 2-opt.</li>
+        <li>Developed an <strong>AI-powered business analytics chatbot</strong> that answers KPI questions using data warehouse queries, with response validation to check generated numbers against computed results.</li>
+        <li>Built a <strong>YOLO11 auto-labeling and versioned training pipeline</strong> for SKU detection, generating bounding-box suggestions, incorporating corrected annotations, and retraining on accumulated labeled data.</li>
+        <li>Developed an <strong>MVP concept for sales route optimization</strong>, exploring Valhalla for routing and nearest-neighbor and 2-opt heuristics for route planning.</li>
       </ul>
       <div class="work-tags">
-        <span class="work-tag">RAG</span><span class="work-tag">BM25</span><span class="work-tag">YOLO11</span><span
-          class="work-tag">ETL</span><span class="work-tag">Python</span>
+        <span class="work-tag">Business Analytics</span><span class="work-tag">YOLO11</span><span class="work-tag">SKU Detection</span><span class="work-tag">Route Optimization</span>
       </div>
     </div>
 
@@ -638,11 +665,11 @@
       </div>
       <div class="work-project">AI-Livestream — LLM Sales Content &amp; Product Data</div>
       <ul class="work-points">
-        <li>Built <strong>LLM-powered sales script generation</strong> with prompts tailored to product details, tone, and language across <strong>12 segment types</strong>, integrated with <strong>FastAPI</strong> and <strong>React</strong> for content review and editing.</li>
-        <li>Standardized <strong>4 e-commerce product data formats</strong> and developed asynchronous script orchestration with segment selection, bounded LLM concurrency, and consistent content ordering.</li>
+        <li>Built an <strong>LLM-powered livestream script generator</strong> using product details, promotional offers, tone, and language settings to create content for <strong>12 segment types</strong>.</li>
+        <li>Implemented asynchronous generation of product-specific segments and assembled the results in livestream order; exposed the workflow through a <strong>FastAPI</strong> endpoint.</li>
       </ul>
       <div class="work-tags">
-        <span class="work-tag">LLM</span><span class="work-tag">FastAPI</span><span class="work-tag">React</span><span
+        <span class="work-tag">LLM</span><span class="work-tag">FastAPI</span><span
           class="work-tag">Prompt Engineering</span><span class="work-tag">Async Orchestration</span>
       </div>
     </div>
@@ -768,19 +795,6 @@
   <section id="resume">
     <h2 class="section-title reveal"><span class="num">04.</span> Resume</h2>
 
-    <div class="resume-goals reveal">
-      <div class="goal-card">
-        <h4>Short-term Goal</h4>
-        <p>Seeking an AI Engineer or Data Engineer role to apply LLM, RAG, and ML skills in building intelligent,
-          production-ready systems with measurable business impact.</p>
-      </div>
-      <div class="goal-card">
-        <h4>Long-term Goal</h4>
-        <p>To become an AI systems architect who designs scalable generative AI platforms — turning cutting-edge
-          research into reliable products that drive real-world decisions.</p>
-      </div>
-    </div>
-
     <div class="resume-details">
     <div>
     <h3 class="sub-heading reveal">Education</h3>
@@ -799,7 +813,7 @@
         <span class="edu-chip">VSTEP B2 English</span>
       </div>
       <ul class="edu-notes">
-        <li>Relevant Coursework: Calculus, Machine Learning, Data Mining, Statistics, Database Systems, Deep Learning.
+        <li>Relevant Coursework: Machine Learning, Deep Learning, Statistics, Data Mining, Database Systems.
         </li>
       </ul>
     </div>
@@ -809,11 +823,10 @@
     <h3 class="sub-heading reveal">Certificates</h3>
     <div class="certs-list reveal">
       <div class="cert-item">
-        <div class="cert-year">2024</div>
+
         <div>
           <div class="cert-name">VSTEP B2 — English Proficiency</div>
-          <div class="cert-desc">Vietnamese Standardized English Test. Overall B2 (CEFR). Demonstrates professional
-            reading, listening, writing, and speaking competency in English.</div>
+          <div class="cert-desc">Vietnamese Standardized English Test. Overall B2 (CEFR).</div>
         </div>
       </div>
     </div>
@@ -821,53 +834,8 @@
     </div>
   </section>
 
-  <section id="activities">
-    <h2 class="section-title reveal"><span class="num">05.</span> Activities</h2>
-
-    <div class="activity-grid">
-    <div class="activity-card reveal">
-      <div class="activity-header">
-        <div class="activity-title">Academic &amp; Collaborative Projects</div>
-        <div class="activity-date">2022 – Present</div>
-      </div>
-      <p class="activity-body">
-        Alongside coursework and internships, actively participated in collaborative projects within the VNUHCM
-        community. Engaged in peer study groups for Machine Learning and Mathematics, contributing to shared learning
-        and problem-solving. These experiences strengthened analytical thinking, communication under pressure, and the
-        ability to work across interdisciplinary teams tackling real-world data challenges.
-      </p>
-      <div class="activity-tags">
-        <span class="activity-tag">Teamwork</span>
-        <span class="activity-tag">Problem-Solving</span>
-        <span class="activity-tag">Communication</span>
-        <span class="activity-tag">Continuous Learning</span>
-        <span class="activity-tag">Adaptability</span>
-      </div>
-    </div>
-
-    <div class="activity-card reveal">
-      <div class="activity-header">
-        <div class="activity-title">Personal Projects &amp; Self-Study</div>
-        <div class="activity-date">2023 – Present</div>
-      </div>
-      <p class="activity-body">
-        Driven by curiosity, independently explored topics beyond the university curriculum — including generative AI,
-        computer vision pipelines, and audio signal processing. Built and deployed personal projects end-to-end (from
-        data collection to Streamlit apps), reinforcing a practical, results-first mindset. Regularly reads research
-        papers and follows emerging developments in LLM engineering and agent-based systems.
-      </p>
-      <div class="activity-tags">
-        <span class="activity-tag">Self-Directed Learning</span>
-        <span class="activity-tag">Research</span>
-        <span class="activity-tag">Generative AI</span>
-        <span class="activity-tag">Side Projects</span>
-      </div>
-    </div>
-    </div>
-  </section>
-
   <section id="contact">
-    <h2 class="section-title reveal"><span class="num">06.</span> Contact</h2>
+    <h2 class="section-title reveal"><span class="num">05.</span> Contact</h2>
     <p class="contact-intro reveal">Have a role or an AI project in mind? Get in touch.</p>
     <div class="contact-items reveal">
       <a class="contact-item" href="tel:+84814095557">
